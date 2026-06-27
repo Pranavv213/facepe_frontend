@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import "./App.css"; // We'll create this for beautiful styles
 
 function App() {
   const videoRef = useRef(null);
@@ -138,58 +139,93 @@ function App() {
   };
 
   return (
-    <div style={{ textAlign: "center", padding: "20px" }}>
-      <h1>Face Payment System</h1>
-
-      {/* HOME */}
-      {step === "home" && (
-        <div>
-          <button onClick={() => openCamera("register")}>
-            Register Merchant
-          </button>
-
-          <button
-            style={{ marginLeft: "10px" }}
-            onClick={() => openCamera("pay")}
-          >
-            Pay Merchant
-          </button>
+    <div className="app">
+      <div className="container">
+        {/* Header */}
+        <div className="header">
+          <h1 className="logo">FacePe</h1>
+          <p className="tagline">Face Recognition Payment System</p>
         </div>
-      )}
 
-      {/* CAMERA */}
-      {step === "camera" && (
-        <div>
-          <video ref={videoRef} style={{ width: "400px" }} />
-          <br />
-          <button onClick={takePhoto}>Capture</button>
+        {/* HOME */}
+        {step === "home" && (
+          <div className="home-container">
+            <div className="cards">
+              <div className="card register-card">
+                <div className="card-icon">📝</div>
+                <h2>Register Merchant</h2>
+                <p>Register new merchants with face recognition</p>
+                <button className="btn btn-primary" onClick={() => openCamera("register")}>
+                  Register Now
+                </button>
+              </div>
+
+              <div className="card pay-card">
+                <div className="card-icon">💳</div>
+                <h2>Pay Merchant</h2>
+                <p>Pay using face recognition technology</p>
+                <button className="btn btn-secondary" onClick={() => openCamera("pay")}>
+                  Pay Now
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* CAMERA */}
+        {step === "camera" && (
+          <div className="camera-container">
+            <div className="camera-box">
+              <video ref={videoRef} className="video-feed" />
+              <button className="btn btn-capture" onClick={takePhoto}>
+                📸 Capture Photo
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* FORM (REGISTER ONLY) */}
+        {step === "form" && (
+          <div className="form-container">
+            <div className="form-box">
+              <h2>Register Merchant</h2>
+              
+              {imageData && (
+                <div className="image-preview">
+                  <img src={imageData} alt="Captured" />
+                </div>
+              )}
+
+              <div className="form-group">
+                <label>UPI ID</label>
+                <input
+                  type="text"
+                  placeholder="Enter UPI ID (e.g., merchant@paytm)"
+                  value={upiId}
+                  onChange={(e) => setUpiId(e.target.value)}
+                  className="form-input"
+                />
+              </div>
+
+              <div className="form-actions">
+                <button className="btn btn-primary" onClick={handleSave}>
+                  💾 Save Merchant
+                </button>
+                <button className="btn btn-secondary" onClick={() => setStep("home")}>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <canvas ref={canvasRef} style={{ display: "none" }} />
+        
+        {/* Footer */}
+        <div className="footer">
+          <h6>Made by Pranav Verma</h6>
         </div>
-      )}
-
-      {/* FORM (REGISTER ONLY) */}
-      {step === "form" && (
-        <div>
-          <h3>Register Merchant</h3>
-
-          {imageData && (
-            <img src={imageData} style={{ width: "300px" }} />
-          )}
-
-          <br /><br />
-
-          <input
-            placeholder="Enter UPI ID"
-            value={upiId}
-            onChange={(e) => setUpiId(e.target.value)}
-          />
-
-          <br /><br />
-
-          <button onClick={handleSave}>Save</button>
-        </div>
-      )}
-
-      <canvas ref={canvasRef} style={{ display: "none" }} />
+      </div>
     </div>
   );
 }
